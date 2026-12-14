@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Aplikasi SMA IT Menara Fitrah</title>
+<meta name="description" content="Pintu masuk ke semua aplikasi SMA IT Menara Fitrah: rapor, CBT, perpustakaan, program kerja, dan SPMB.">
+<meta name="theme-color" content="#0b3b3c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --ink:#0f2425; --muted:#55696a; --line:#d5e0dd;
+  --hero:#0b3b3c; --hero2:#06292a; --gold:#e3ab32; --focus:#0b6fd6;
+  --c1:#0f7a68; --c1t:#dcf1eb;
+  --c2:#a86a0c; --c2t:#fae9ca;
+  --c3:#2c63a8; --c3t:#dde9f7;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(11,59,60,.06),0 8px 24px -12px rgba(11,59,60,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#08181a; --surface:#0f2325; --ink:#e7f0ee; --muted:#9bb2af; --line:#22403e;
+    --focus:#7db4f0;
+    --c1:#4fd1b5; --c1t:#12372f;
+    --c2:#f0b955; --c2t:#3a2b0e;
+    --c3:#7db4f0; --c3t:#15294a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+a{color:inherit}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='white' stroke-opacity='.11'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(100deg,transparent 25%,#000 85%);
+  mask-image:linear-gradient(100deg,transparent 25%,#000 85%);
+}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--gold)}
+.hero .wrap{position:relative}
+.topbar{display:flex;align-items:center;gap:.7rem;padding:1.25rem 0}
+.topbar svg{width:26px;height:26px;fill:var(--gold);flex:none}
+.topbar span{font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+.intro{padding:2.75rem 0 3.5rem;max-width:640px}
+h1{
+  font-family:var(--head);font-weight:800;margin:0;
+  font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;letter-spacing:-.02em;
+}
+.lead{margin:1rem 0 1.75rem;font-size:1.125rem;color:rgba(255,255,255,.8);max-width:46ch}
+.search{position:relative;max-width:520px}
+.search svg{position:absolute;left:1rem;top:50%;width:20px;height:20px;transform:translateY(-50%);stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search input{
+  width:100%;height:54px;border:0;border-radius:12px;background:#fff;color:#0f2425;
+  font:inherit;font-size:1.0625rem;padding:0 3.2rem 0 2.9rem;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.5);
+}
+.search input::placeholder{color:#6a7d7e}
+.search kbd{
+  position:absolute;right:.9rem;top:50%;transform:translateY(-50%);
+  font:600 .8rem var(--body);color:#55696a;border:1px solid #cdd9d6;border-radius:6px;padding:.1rem .45rem;background:#f3f6f5;
+}
+input:focus-visible,.card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* Groups and cards */
+main.wrap{padding-top:2.5rem;padding-bottom:1rem}
+.group{margin-bottom:2.5rem}
+.g1{--c:var(--c1);--ct:var(--c1t)}
+.g2{--c:var(--c2);--ct:var(--c2t)}
+.g3{--c:var(--c3);--ct:var(--c3t)}
+.ghead{display:flex;align-items:baseline;gap:.75rem;margin-bottom:1rem;padding-left:.8rem;border-left:4px solid var(--c)}
+h2{font-family:var(--head);font-weight:700;font-size:1.4rem;line-height:1.2;margin:0}
+.count{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.card{
+  display:flex;flex-direction:column;gap:.9rem;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1.25rem;box-shadow:var(--shadow);
+}
+.card:hover{border-color:var(--c)}
+.tile{
+  width:52px;height:52px;border-radius:12px;background:var(--ct);color:var(--c);
+  display:grid;place-items:center;
+}
+.tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.name{font-family:var(--head);font-weight:700;font-size:1.25rem;line-height:1.2;margin:0}
+.desc{margin:.3rem 0 0;color:var(--muted);font-size:.98rem}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:.9rem;border-top:1px solid var(--line);font-size:.9rem}
+.src{color:var(--muted)}
+.open{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:var(--c)}
+.open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .tile{background:var(--c);color:var(--surface)}
+
+.empty{padding:2.5rem 1rem;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+.empty strong{display:block;color:var(--ink);font-family:var(--head);font-size:1.15rem;margin-bottom:.25rem}
+
+footer{border-top:1px solid var(--line);padding:1.5rem 0 3rem;color:var(--muted);font-size:.92rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:border-color .15s,transform .15s}
+  .card:hover{transform:translateY(-2px)}
+  .tile{transition:background .15s,color .15s}
+}
+@media (max-width:560px){
+  .intro{padding:1.5rem 0 2.5rem}
+  .search kbd{display:none}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l4 5v4h-1v10h3v3H6v-3h3V10H8V6z"/></svg>
+      <span>SMA IT Menara Fitrah</span>
+    </div>
+    <div class="intro">
+      <h1 id="greeting">Selamat datang</h1>
+      <p class="lead">Semua aplikasi sekolah ada di sini. Pilih yang ingin kamu buka.</p>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cari aplikasi" aria-label="Cari aplikasi" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="groups"></div>
+  <div class="empty" id="empty" hidden role="status">
+    <strong>Aplikasi tidak ditemukan</strong>
+    <span id="emptyq"></span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Jika sebuah aplikasi tidak terbuka, muat ulang halaman atau hubungi admin sekolah. Setiap aplikasi memakai akun dan datanya sendiri.</div>
+</footer>
+
+<script>
+/* Daftar aplikasi: ubah atau tambah di sini saja. */
+var GROUPS = [
+  { key: "g1", title: "Akademik", apps: [
+    { icon: "rapor", name: "Rapor Sekolah", desc: "Input nilai, cetak rapor, dan arsip rapor lama.", url: "https://menarafitrahsit-collab.github.io/raporsma/" },
+    { icon: "cbt", name: "CBT Mefi Bisa", desc: "Ujian berbasis komputer SMA IT Menara Fitrah.", url: "https://sites.google.com/guru.sd.belajar.id/cbt-smaitmefi/mefi-bisa" }
+  ]},
+  { key: "g2", title: "Perpustakaan", apps: [
+    { icon: "buku", name: "Perpustakaan", desc: "Katalog buku untuk SD, SMP, dan SMA, peminjaman, anggota, dan laporan.", url: "https://menarafitrahsit-collab.github.io/perpuster/" }
+  ]},
+  { key: "g3", title: "Administrasi sekolah", apps: [
+    { icon: "proker", name: "Program Kerja Sekolah", desc: "Pengajuan dan pemantauan program kerja tahunan.", url: "https://menarafitrahsit-collab.github.io/prokersma/" },
+    { icon: "spmb", name: "SPMB 2027/2028", desc: "Pendaftar baru, pembayaran, cashback, dan kuitansi.", url: "https://menarafitrahsit-collab.github.io/spmb-menara-fitrah/" }
+  ]}
+];
+
+var ICONS = {
+  rapor: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
+  cbt: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  buku: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  proker: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
+  spmb: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M19 8v6M16 11h6"/></svg>'
+};
+var EXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+function sourceOf(u) {
+  var h = new URL(u).hostname;
+  if (h === "sites.google.com") return "Google Sites";
+  if (/github\.io$/.test(h)) return "GitHub Pages";
+  return h;
+}
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+/* Salam sesuai jam di perangkat */
+(function () {
+  var h = new Date().getHours();
+  document.getElementById("greeting").textContent =
+    h < 11 ? "Selamat pagi" : h < 15 ? "Selamat siang" : h < 18 ? "Selamat sore" : "Selamat malam";
+})();
+
+var sections = [];
+var root = document.getElementById("groups");
+GROUPS.forEach(function (g) {
+  var sec = el("section", "group " + g.key);
+  var head = el("div", "ghead");
+  head.appendChild(el("h2", "", g.title));
+  var count = el("span", "count", g.apps.length + " aplikasi");
+  head.appendChild(count);
+  sec.appendChild(head);
+  var grid = el("div", "grid");
+  var cards = [];
+  g.apps.forEach(function (a) {
+    var c = el("a", "card");
+    c.href = a.url;
+    c.rel = "noopener";
+    var tile = el("div", "tile");
+    tile.innerHTML = ICONS[a.icon] || ICONS.rapor;
+    var body = el("div");
+    body.appendChild(el("h3", "name", a.name));
+    body.appendChild(el("p", "desc", a.desc));
+    var foot = el("div", "foot");
+    foot.appendChild(el("span", "src", sourceOf(a.url)));
+    var open = el("span", "open", "Buka");
+    open.insertAdjacentHTML("beforeend", EXT);
+    foot.appendChild(open);
+    c.appendChild(tile);
+    c.appendChild(body);
+    c.appendChild(foot);
+    grid.appendChild(c);
+    cards.push({ el: c, text: (a.name + " " + a.desc + " " + g.title).toLowerCase() });
+  });
+  sec.appendChild(grid);
+  root.appendChild(sec);
+  sections.push({ el: sec, count: count, cards: cards });
+});
+
+var input = document.getElementById("q");
+var empty = document.getElementById("empty");
+function applyFilter() {
+  var q = input.value.trim().toLowerCase();
+  var total = 0;
+  sections.forEach(function (s) {
+    var n = 0;
+    s.cards.forEach(function (c) {
+      var ok = !q || c.text.indexOf(q) > -1;
+      c.el.hidden = !ok;
+      if (ok) n++;
+    });
+    s.el.hidden = n === 0;
+    s.count.textContent = n + " aplikasi";
+    total += n;
+  });
+  empty.hidden = total > 0;
+  document.getElementById("emptyq").textContent =
+    total > 0 ? "" : "Tidak ada hasil untuk “" + input.value.trim() + "”. Hapus kata kunci untuk melihat semua aplikasi.";
+}
+input.addEventListener("input", applyFilter);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  if (e.key === "Escape" && document.activeElement === input) { input.value = ""; applyFilter(); input.blur(); }
+});
+</script>
+</body>
+</html>
