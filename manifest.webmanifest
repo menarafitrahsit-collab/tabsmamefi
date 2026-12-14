@@ -1,0 +1,16 @@
+{
+  "name": "Portal Aplikasi SMA IT Menara Fitrah",
+  "short_name": "Portal Mefi",
+  "description": "Satu pintu ke semua aplikasi SMA IT Menara Fitrah.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b63d6",
+  "theme_color": "#1b63d6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
