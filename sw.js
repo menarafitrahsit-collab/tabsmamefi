@@ -1,5 +1,5 @@
 /* Naikkan angka VERSI setiap kali index.html diubah, agar pengguna mendapat pembaruan. */
-var VERSI = "portal-v7";
+var VERSI = "portal-v8";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", function (e) {
