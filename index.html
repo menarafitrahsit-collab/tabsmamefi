@@ -82,6 +82,14 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:1.25r
 footer{padding:.4rem 1.25rem calc(1rem + env(safe-area-inset-bottom));text-align:center;color:var(--foot);font-size:.84rem}
 footer a{font-weight:600}
 
+dialog{border:0;border-radius:18px;padding:1.2rem 1.3rem;width:min(92vw,26rem);background:var(--surface);color:var(--ink);box-shadow:0 24px 60px -20px rgba(6,26,64,.6)}
+dialog::backdrop{background:rgba(6,26,64,.55)}
+dialog h2{font:800 1.25rem/1.2 var(--head);margin:0 0 .6rem}
+dialog ol{margin:0 0 .8rem;padding-left:1.2rem;font-size:.95rem}
+dialog li{margin:.35rem 0}
+dialog p{margin:0 0 1rem;color:var(--muted);font-size:.88rem}
+dialog button{font:600 .95rem var(--body);min-height:42px;padding:0 1.2rem;border:0;border-radius:999px;background:#1b63d6;color:#fff;cursor:pointer}
+
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .25s ease}}
 
 /* Laptop/jendela pendek */
@@ -162,6 +170,16 @@ footer a{font-weight:600}
 <main><div class="rail" id="rail"></div></main>
 
 <footer><span id="help"></span> <span id="copy"></span></footer>
+
+<dialog id="howto" aria-labelledby="howtoTitle">
+  <h2 id="howtoTitle">Pasang di perangkat</h2>
+  <ol>
+    <li>Android atau PC (Chrome): buka menu titik tiga, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li>
+    <li>iPhone atau iPad (Safari): ketuk tombol Bagikan, lalu <b>Tambah ke Layar Utama</b>.</li>
+  </ol>
+  <p>Sudah terpasang? Buka dari ikon di layar utama atau daftar aplikasi, tidak perlu langkah ini.</p>
+  <button type="button" id="howtoClose">Tutup</button>
+</dialog>
 
 <script>
 /* ===== PENGATURAN: ubah bagian ini saja untuk sekolah/klien lain ===== */
@@ -248,8 +266,17 @@ window.addEventListener("beforeinstallprompt", function (e) {
   var ib = el("button", "pill", "Instal"); ib.type = "button";
   ib.setAttribute("aria-label", "Instal aplikasi ke layar utama");
   ib.addEventListener("click", function () { tunda.prompt(); tunda = null; ib.remove(); });
+  document.getElementById("installBtn").textContent = "";
   document.getElementById("installBtn").appendChild(ib);
 });
+/* Cadangan: jika Chrome tidak mengirim tanda siap-pasang, tampilkan panduan manual */
+document.getElementById("howtoClose").addEventListener("click", function () { document.getElementById("howto").close(); });
+setTimeout(function () {
+  if (tunda || navigator.standalone || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: minimal-ui)").matches) return;
+  var hb = el("button", "pill", "Cara instal"); hb.type = "button";
+  hb.addEventListener("click", function () { var d = document.getElementById("howto"); if (d.showModal) d.showModal(); });
+  document.getElementById("installBtn").appendChild(hb);
+}, 3000);
 window.addEventListener("appinstalled", function () { document.getElementById("installBtn").textContent = ""; });
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
