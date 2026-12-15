@@ -254,6 +254,27 @@ window.addEventListener("appinstalled", function () { document.getElementById("i
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 }
+/* Diagnosis pemasangan: buka alamat portal dengan tambahan ?diag */
+if (/[?&]diag\b/.test(location.search)) {
+  var dg = document.createElement("pre");
+  dg.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:99;margin:0;padding:10px;max-height:45vh;overflow:auto;background:#fff;color:#111;border:2px solid #1b63d6;border-radius:10px;font:12px/1.5 monospace;white-space:pre-wrap";
+  document.body.appendChild(dg);
+  var gotPrompt = "belum (tombol Instal tidak akan tampil)";
+  window.addEventListener("beforeinstallprompt", function () { gotPrompt = "ya"; });
+  setTimeout(function () {
+    var mf = document.querySelector('link[rel="manifest"]'), L = [];
+    L.push("Manifest dipakai: " + (mf ? mf.getAttribute("href") : "TIDAK ADA"));
+    L.push("Mode tampilan: " + (matchMedia("(display-mode: standalone)").matches ? "standalone (dibuka dari aplikasi terpasang)" : "tab browser"));
+    L.push("Event instal diterima: " + gotPrompt);
+    var p = mf ? fetch(mf.href).then(function (r) { L.push("Manifest HTTP: " + r.status); return r.ok ? r.json() : null; }).then(function (m) {
+      if (m) L.push("scope=" + m.scope + "  start_url=" + m.start_url + "  jumlah ikon=" + (m.icons || []).length);
+    }).catch(function (e) { L.push("Manifest gagal dimuat: " + e); }) : Promise.resolve();
+    p.then(function () { return "serviceWorker" in navigator ? navigator.serviceWorker.getRegistration() : null; })
+      .then(function (r) { L.push("Service worker: " + (r ? (r.active ? "aktif" : "belum aktif") : "tidak terdaftar")); })
+      .catch(function () {})
+      .then(function () { dg.textContent = L.join("\n"); });
+  }, 2500);
+}
 </script>
 </body>
 </html>
