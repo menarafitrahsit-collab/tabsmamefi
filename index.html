@@ -6,7 +6,8 @@
 <title>Portal Aplikasi SMA IT Menara Fitrah</title>
 <meta name="description" content="Satu pintu ke semua aplikasi SMA IT Menara Fitrah: rapor, CBT, perpustakaan, program kerja, dan SPMB.">
 <meta name="theme-color" content="#1b63d6">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" id="mf" href="manifest.webmanifest">
+<script>if (matchMedia("(pointer:coarse)").matches) document.getElementById("mf").href = "manifest-mobile.webmanifest";</script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" id="fav" href="data:,">
