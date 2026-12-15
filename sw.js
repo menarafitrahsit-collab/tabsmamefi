@@ -1,6 +1,6 @@
 /* Naikkan angka VERSI setiap kali index.html diubah, agar pengguna mendapat pembaruan. */
-var VERSI = "portal-v11";
-var FILES = ["./", "index.html", "manifest.webmanifest", "manifest-mobile.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+var VERSI = "portal-v12";
+var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSI).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); })); }));
