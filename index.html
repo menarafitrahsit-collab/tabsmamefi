@@ -82,20 +82,6 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:1.25r
 footer{padding:.4rem 1.25rem calc(1rem + env(safe-area-inset-bottom));text-align:center;color:var(--foot);font-size:.84rem}
 footer a{font-weight:600}
 
-/* Penampil aplikasi: bilah "Portal" hanya muncul setelah masuk aplikasi */
-.viewer{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:#fff}
-.viewer.on{display:flex}
-.vbar{flex:none;display:flex;align-items:center;gap:.6rem;padding:calc(.45rem + env(safe-area-inset-top)) .75rem .45rem;background:linear-gradient(135deg,#1b63d6,#0c3170);color:#fff}
-.vback{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:0 .95rem 0 .65rem;border:0;border-radius:999px;background:#fff;color:#0f2425;font:600 .92rem var(--body);cursor:pointer}
-.vback svg,.vext svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vtitle{flex:1;min-width:0;font:700 1rem var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vext{display:inline-flex;align-items:center;gap:.35rem;color:#fff;text-decoration:none;font-size:.86rem;font-weight:600;min-height:40px;padding:0 .4rem}
-.vwrap{position:relative;flex:1;background:var(--surface)}
-.vwrap p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--muted)}
-.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0}
-.vwrap iframe.ok{opacity:1}
-@media (max-width:700px){.vext span{display:none}}
-
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .25s ease}}
 
 /* Laptop/jendela pendek */
@@ -177,15 +163,6 @@ footer a{font-weight:600}
 
 <footer><span id="help"></span> <span id="copy"></span></footer>
 
-<div class="viewer" id="viewer" role="dialog" aria-label="Aplikasi">
-  <div class="vbar">
-    <button class="vback" id="vback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Portal</button>
-    <span class="vtitle" id="vtitle"></span>
-    <a class="vext" id="vext" href="#" target="_blank" rel="noopener" aria-label="Buka di tab baru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Buka di tab baru</span></a>
-  </div>
-  <div class="vwrap"><p>Memuat aplikasi...</p><iframe id="vframe" title="Aplikasi" allow="fullscreen; clipboard-read; clipboard-write; camera; microphone; geolocation"></iframe></div>
-</div>
-
 <script>
 /* ===== PENGATURAN: ubah bagian ini saja untuk sekolah/klien lain ===== */
 var CONFIG = {
@@ -193,8 +170,7 @@ var CONFIG = {
   portal: "Portal Aplikasi",
   helpText: "Aplikasi tidak terbuka? Muat ulang atau hubungi admin.",
   helpLink: "",          /* isi tautan WhatsApp/email admin, contoh: "https://wa.me/628xxxxxxxxxx" */
-  helpLabel: "Hubungi admin",
-  openInFrame: true      /* true: aplikasi dibuka di dalam portal dengan tombol "Portal"; false: pindah halaman biasa */
+  helpLabel: "Hubungi admin"
 };
 /* key g1/g2/g3 menentukan warna kategori */
 var GROUPS = [
@@ -262,43 +238,8 @@ list.forEach(function (it, i) {
   txt.appendChild(el("p", "desc", a.desc));
   var open = el("span", "open", "Buka"); open.insertAdjacentHTML("beforeend", ARROW);
   c.appendChild(top); c.appendChild(txt); c.appendChild(open);
-  if (CONFIG.openInFrame) c.addEventListener("click", function (ev) {
-    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    ev.preventDefault(); openApp(it, true);
-  });
   rail.appendChild(c);
 });
-
-/* Penampil aplikasi di dalam portal */
-function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-function findApp(h) { for (var i = 0; i < list.length; i++) if (slug(list[i].a.name) === h) return list[i]; return null; }
-var viewer = document.getElementById("viewer"), vframe = document.getElementById("vframe"), baseTitle = document.title;
-function openApp(it, push) {
-  var s = slug(it.a.name);
-  document.getElementById("vtitle").textContent = it.a.name;
-  document.getElementById("vext").href = it.a.url;
-  vframe.classList.remove("ok");
-  vframe.onload = function () { vframe.classList.add("ok"); };
-  vframe.src = it.a.url;
-  viewer.classList.add("on");
-  document.title = it.a.name + " - " + CONFIG.school;
-  if (push) history.pushState({ app: s }, "", "#" + s);
-  document.getElementById("vback").focus();
-}
-function closeApp() {
-  viewer.classList.remove("on");
-  vframe.onload = null; vframe.classList.remove("ok"); vframe.src = "about:blank";
-  document.title = baseTitle;
-}
-document.getElementById("vback").addEventListener("click", function () {
-  if (history.state && history.state.app) history.back();
-  else { closeApp(); history.replaceState(null, "", location.pathname + location.search); }
-});
-window.addEventListener("popstate", function () {
-  var it = CONFIG.openInFrame && findApp(location.hash.slice(1));
-  if (it) openApp(it, false); else closeApp();
-});
-if (CONFIG.openInFrame && findApp(location.hash.slice(1))) openApp(findApp(location.hash.slice(1)), false);
 
 /* Tombol Instal (Android/Chrome) dan service worker untuk mode aplikasi */
 var tunda = null;
