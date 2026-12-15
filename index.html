@@ -226,8 +226,8 @@ var rail = document.getElementById("rail"), mid = (list.length - 1) / 2;
 list.forEach(function (it, i) {
   var d = i - mid, a = it.a;
   var c = el("a", "card " + it.g.key);
-  c.href = a.url; c.target = "_blank"; c.rel = "noopener";
-  c.setAttribute("aria-label", a.name + " (buka di tab baru)");
+  c.href = a.url;
+  c.setAttribute("aria-label", "Buka " + a.name);
   c.style.setProperty("--r", (d * 9) + "deg");
   c.style.setProperty("--y", (d * d * 7) + "px");
   var top = el("div", "top");
